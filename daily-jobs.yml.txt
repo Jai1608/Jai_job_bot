@@ -1,0 +1,28 @@
+name: Jai Jobs Daily Digest
+
+on:
+  schedule:
+    # Runs at 8:30 AM IST (3:00 AM UTC) daily
+    - cron: '0 3 * * *'
+  workflow_dispatch: {}  # allows manual trigger from GitHub Actions tab
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Jai Jobs bot
+        env:
+          JAI_JOBS_BOT_TOKEN: ${{ secrets.JAI_JOBS_BOT_TOKEN }}
+          JAI_JOBS_CHAT_ID: ${{ secrets.JAI_JOBS_CHAT_ID }}
+        run: python main.py
